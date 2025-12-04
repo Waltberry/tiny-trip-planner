@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { City, Place, ItineraryItem } from './types';
+import type { City, Place, ItineraryItem } from './types';
 import SearchBar from './components/SearchBar';
 import CitySummary from './components/CitySummary';
 import MapView from './components/MapView';
@@ -42,24 +42,40 @@ const App: React.FC = () => {
 
     try {
       const resp = await fetch(`${API_BASE}/search-city?name=${encodeURIComponent(q)}`);
-      if (!resp.ok) throw new Error('Failed to search city');
+      if (!resp.ok) {
+        const errorBody = await resp.json().catch(() => ({}));
+        throw new Error(errorBody.error || 'Failed to search city');
+      }
+
       const data = await resp.json();
+      console.log('search-city response', data); // helpful while debugging
+
+      if (data.lat == null || data.lon == null) {
+        throw new Error('City lookup did not return coordinates');
+      }
+
       const nextCity: City = {
         name: data.name,
         country: data.country,
         lat: data.lat,
-        lon: data.lon
+        lon: data.lon,
       };
       setCity(nextCity);
 
-      // Fetch nearby places
+      // Fetch nearby places only after we have valid coords
       const placesResp = await fetch(
         `${API_BASE}/places?lat=${nextCity.lat}&lon=${nextCity.lon}&radius=5000&limit=30`
       );
-      if (!placesResp.ok) throw new Error('Failed to fetch places');
+
+      if (!placesResp.ok) {
+        const errorBody = await placesResp.json().catch(() => ({}));
+        throw new Error(errorBody.error || 'Failed to fetch places');
+      }
+
       const placesData: Place[] = await placesResp.json();
       setPlaces(placesData);
     } catch (err: any) {
+      console.error(err);
       setError(err.message || 'Something went wrong');
       setPlaces([]);
       setCity(null);

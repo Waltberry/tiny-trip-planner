@@ -1,0 +1,32 @@
+# --- Node / general ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+
+# --- Build outputs ---
+dist/
+build/
+coverage/
+*.log
+
+# --- Vite / tooling ---
+.vite/
+
+# --- Env / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- OS / editor files ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Misc ---
+*.tsbuildinfo

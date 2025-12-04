@@ -1,31 +1,25 @@
-export interface City {
+// client/src/types.ts
+
+export type City = {
   name: string;
   country: string;
   lat: number;
   lon: number;
-}
+};
 
-export interface Place {
+export type Place = {
   xid: string;
   name: string;
   lat: number;
   lon: number;
   kinds?: string;
-  address?: {
-    road?: string;
-    house_number?: string;
-    city?: string;
-    state?: string;
-    country?: string;
-  };
-  wikipedia_extracts?: {
-    text?: string;
-  };
-  url?: string;
-}
+  rate?: number;
+  address?: string;
+  description?: string;
+};
 
-export interface ItineraryItem {
+export type ItineraryItem = {
   day: number;
-  place: Place;
   order: number;
-}
+  place: Place;
+};

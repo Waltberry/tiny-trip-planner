@@ -1,6 +1,6 @@
 // client/src/components/ItineraryPanel.tsx
 import React from 'react';
-import { ItineraryItem } from '../types';
+import type { ItineraryItem } from '../types';
 
 interface Props {
   selectedDay: number;

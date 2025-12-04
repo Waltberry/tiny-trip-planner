@@ -1,6 +1,6 @@
 // client/src/components/PlaceList.tsx
 import React from 'react';
-import { Place } from '../types';
+import type { Place } from '../types';
 
 interface Props {
   places: Place[];
