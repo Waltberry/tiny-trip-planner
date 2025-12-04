@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f5f5;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.search-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 0.5rem;
+}
+
+.search-bar button {
+  padding: 0.5rem 0.75rem;
+}
+
+.city-summary {
+  margin-bottom: 0.5rem;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: 1.1fr 1.5fr;
+  gap: 1rem;
+}
+
+.left-pane,
+.right-pane {
+  background: white;
+  padding: 0.75rem;
+  border-radius: 8px;
+  box-shadow: 0 0 4px rgba(0,0,0,0.05);
+}
+
+.place-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.place-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.place-item button {
+  white-space: nowrap;
+}
+
+.place-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.map-container {
+  margin-bottom: 0.75rem;
+}
+
+.itinerary-panel .day-selector {
+  margin-bottom: 0.5rem;
+}
+
+.day-selector button {
+  margin-right: 0.3rem;
+}
+
+.day-selector button.active {
+  background: #0077ff;
+  color: white;
+  border-radius: 4px;
+}
+
+.itinerary-list {
+  padding-left: 1rem;
+}
+
+.itinerary-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.itinerary-actions button {
+  margin-left: 0.3rem;
+}
+
+.error {
+  color: #b00020;
+  margin-bottom: 0.5rem;
+}
